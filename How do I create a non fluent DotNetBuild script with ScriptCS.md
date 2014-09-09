@@ -141,7 +141,7 @@
 
     You don't have to put all of these separate classes in one file, you can split them up in one class per file and load those files by using the [#load directive](https://github.com/scriptcs/scriptcs/wiki/Writing-a-script#loading-referenced-scripts).
 
-    For a more elaborate example, take a look at the [non fluent DotNetBuild script with ScriptCS](https://github.com/stevenlauwers22/DotNetBuild/blob/master/DotNetBuild.Build.ScriptCs.NonFluent/build.csx) for DotNetBuild itself
+    For a more elaborate example, take a look at the [non fluent DotNetBuild script with ScriptCS](https://github.com/stevenlauwers22/DotNetBuild/blob/master/DotNetBuild.Build.ScriptCs.NonFluent/build.csx) for DotNetBuild itself.
 
 7. Our DotNetBuild script is finished, all we have to do now is run it
 

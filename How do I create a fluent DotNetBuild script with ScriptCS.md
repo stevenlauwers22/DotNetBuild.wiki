@@ -76,6 +76,8 @@
 	dotNetBuild.RunFromScriptArgs();
 	```
 
+    For a more elaborate example, take a look at the [fluent DotNetBuild script with ScriptCS](https://github.com/stevenlauwers22/DotNetBuild/blob/master/DotNetBuild.Build.ScriptCs.Fluent/build.csx) for DotNetBuild itself.
+
 7. Our DotNetBuild script is finished, all we have to do now is run it
 
     > scriptcs build.csx -- target:ci configuration:defaultConfig

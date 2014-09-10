@@ -79,7 +79,7 @@
 	Right click your solution and select 'Properties'. You'll get the dialog below. Make sure to select 'All configurations' and uncheck the 'Build' checkbox next to your build assembly.
 	Because you excluded the build assembly from the solution's build process, you will have to explicitly rebuild the buid assembly yourselve after every change you make. You can do this by right clicking your build assembly and selecting 'Build' or 'Rebuild'.
 	
-	![](https://raw.githubusercontent.com/stevenlauwers22/DotNetBuild.wiki/master/Images/Solution properties.PNG)
+	![](https://raw.githubusercontent.com/wiki/stevenlauwers22/DotNetBuild/Images/Solution%20properties.png)
 	
 7. Your DotNetBuild script is finished, all you have to do now is run it. You should be able to execute the following command from the root of your solution.
 

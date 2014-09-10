@@ -89,6 +89,7 @@ Read more about creating [non fluent DotNetBuild scripts with ScriptCS](https://
 
 ## Defining configurations
 
+**With the fluent API:  
 **`void AddConfiguration(String name, Action<IConfigurationBuilder> settingsConfigurator)`**
 
 - name: the name of the configuration, this is the name you use if you want to apply this configuration when executing your script
@@ -101,6 +102,7 @@ dotNetBuild.AddConfiguration("defaultConfig", c
 );
 ```
 
+**Without the fluent API:  
 **`void AddConfiguration(String name, IConfigurationSettings settings)`**
 
 - name: the name of the configuration, this is the name you use if you want to apply this configuration when executing your script
@@ -121,6 +123,7 @@ public class DefaultConfigurationSettings : ConfigurationSettings
 
 At the bottom of your DotNetBuild script you should always call one of these methods:
 
+**With the fluent API:  
 **`void RunFromScriptArguments()`**
 
 You'll have to pass in the required script arguments when executing your script.  
@@ -135,6 +138,7 @@ Example (run from command line):
 scriptcs name_of_my_script_file.csx -- target:buildRelease configuration:defaultConfig
 ```
 
+**Without the fluent API:  
 **`void Run(String target, String configuration)`**
 
 - target: the name of the target you want to execute. This is the name you used to register this target with DotNetBuild.

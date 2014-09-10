@@ -13,8 +13,8 @@ The DotNetBuild script pack will automatically import common namespaces and prov
 
 Currently there are two methods you can use to define your targets
 
-**With the fluent API:  
-`void AddTarget(String name, String description, Action<ITargetBuilder> targetConfigurator);`**
+**With the fluent API:**  
+`void AddTarget(String name, String description, Action<ITargetBuilder> targetConfigurator);`
 
 - name: the name of the target, this is the name you use if you want to execute this target or use it as a dependencies from another target
 - description: the description of the target, gets written to the output by the DotNetBuild runner when you execute your script
@@ -40,8 +40,8 @@ dotNetBuild.AddTarget("buildRelease", "Build in release mode", c
 
 Read more about creating [fluent DotNetBuild scripts with ScriptCS](https://github.com/stevenlauwers22/DotNetBuild/wiki/How-do-I-create-a-fluent-DotNetBuild-script-with-ScriptCS).
 		
-**Without the fluent API:  
-`void AddTarget(String name, ITarget target);`**
+**Without the fluent API:**  
+`void AddTarget(String name, ITarget target);`
 
 - name: the name of the target, this is the name you use if you want to execute this target or use it as a dependencies from another target
 - target: an instance of the ITarget implementation you want to execute (this is a class that implements the ITarget interface).
@@ -89,8 +89,8 @@ Read more about creating [non fluent DotNetBuild scripts with ScriptCS](https://
 
 ## Defining configurations
 
-**With the fluent API:  
-**`void AddConfiguration(String name, Action<IConfigurationBuilder> settingsConfigurator)`**
+**With the fluent API:**  
+`void AddConfiguration(String name, Action<IConfigurationBuilder> settingsConfigurator)`
 
 - name: the name of the configuration, this is the name you use if you want to apply this configuration when executing your script
 - settingsConfigurator: an action that defines all the settings you want to use in your script. [Read more about the IConfigurationBuilder](http://todo)
@@ -102,8 +102,8 @@ dotNetBuild.AddConfiguration("defaultConfig", c
 );
 ```
 
-**Without the fluent API:  
-**`void AddConfiguration(String name, IConfigurationSettings settings)`**
+**Without the fluent API:**  
+`void AddConfiguration(String name, IConfigurationSettings settings)`
 
 - name: the name of the configuration, this is the name you use if you want to apply this configuration when executing your script
 - target: an instance of the IConfigurationSettings implementation you want to use in your script (this is a class that implements the IConfigurationSettings interface). You can also subclass the ConfigurationSettings class instead of implementing the IConfigurationSettings interface yourself.
@@ -123,8 +123,8 @@ public class DefaultConfigurationSettings : ConfigurationSettings
 
 At the bottom of your DotNetBuild script you should always call one of these methods:
 
-**With the fluent API:  
-**`void RunFromScriptArguments()`**
+**With the fluent API:**  
+`void RunFromScriptArguments()`
 
 You'll have to pass in the required script arguments when executing your script.  
 The parameter you'll have to pass are:
@@ -138,8 +138,8 @@ Example (run from command line):
 scriptcs name_of_my_script_file.csx -- target:buildRelease configuration:defaultConfig
 ```
 
-**Without the fluent API:  
-**`void Run(String target, String configuration)`**
+**Without the fluent API:**  
+`void Run(String target, String configuration)`
 
 - target: the name of the target you want to execute. This is the name you used to register this target with DotNetBuild.
 - configuration: the name of the configuration you want to apply when executing your script. This is the name you used to register this configuration with DotNetBuild.

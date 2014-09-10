@@ -90,7 +90,7 @@ Read more about creating [non fluent DotNetBuild scripts with ScriptCS](https://
 ## Defining configurations
 
 **With the fluent API:**  
-`void AddConfiguration(String name, Action<IConfigurationBuilder> settingsConfigurator)`
+`void AddConfiguration(String name, Action<IConfigurationBuilder> settingsConfigurator);`
 
 - name: the name of the configuration, this is the name you use if you want to apply this configuration when executing your script
 - settingsConfigurator: an action that defines all the settings you want to use in your script. [Read more about the IConfigurationBuilder](http://todo)
@@ -103,7 +103,7 @@ dotNetBuild.AddConfiguration("defaultConfig", c
 ```
 
 **Without the fluent API:**  
-`void AddConfiguration(String name, IConfigurationSettings settings)`
+`void AddConfiguration(String name, IConfigurationSettings settings);`
 
 - name: the name of the configuration, this is the name you use if you want to apply this configuration when executing your script
 - target: an instance of the IConfigurationSettings implementation you want to use in your script (this is a class that implements the IConfigurationSettings interface). You can also subclass the ConfigurationSettings class instead of implementing the IConfigurationSettings interface yourself.
@@ -124,7 +124,7 @@ public class DefaultConfigurationSettings : ConfigurationSettings
 At the bottom of your DotNetBuild script you should always call one of these methods:
 
 **With the fluent API:**  
-`void RunFromScriptArguments()`
+`void RunFromScriptArguments();`
 
 You'll have to pass in the required script arguments when executing your script.  
 The parameter you'll have to pass are:
@@ -139,7 +139,7 @@ scriptcs name_of_my_script_file.csx -- target:buildRelease configuration:default
 ```
 
 **Without the fluent API:**  
-`void Run(String target, String configuration)`
+`void Run(String target, String configuration);`
 
 - target: the name of the target you want to execute. This is the name you used to register this target with DotNetBuild.
 - configuration: the name of the configuration you want to apply when executing your script. This is the name you used to register this configuration with DotNetBuild.

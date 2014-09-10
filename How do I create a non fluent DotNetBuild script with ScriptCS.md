@@ -1,9 +1,9 @@
 1. Open the command prompt
-2. Navigate to the root of you solution. In this example I'm using the DotNetBuild solution which, on my computer, lives under C:\Projects.
+2. Navigate to the root of your solution. In this example I'm using the DotNetBuild solution which, on my computer, lives under C:\Projects.
 
     > cd "C:\Projects\DotNetBuild"
 
-3. Create a folder called .build (or whatever name you chose) to hold you DotNetBuild scripts
+3. Create a folder called .build (or whatever name you chose) to hold your DotNetBuild scripts
 
     > mkdir ".build"
 
@@ -24,7 +24,7 @@
 
     > scriptcs -install DotNetBuild.Tasks
 
-6. Now everything is set up we can start writing our DotNetBuild script. First thing we need to do is create a new file in the folder we created in step 3. Let's call this file build.csx
+6. Now everything is set up you can start writing your DotNetBuild script. First thing you need to do is create a new file in the folder you created in step 3. Let's call this file build.csx
 
     Open up the file with your favorite text editor or IDE and put in the following:
 
@@ -143,6 +143,6 @@
 
     For a more elaborate example, take a look at the [non fluent DotNetBuild script with ScriptCS](https://github.com/stevenlauwers22/DotNetBuild/blob/master/DotNetBuild.Build.ScriptCs.NonFluent/build.csx) for DotNetBuild itself.
 
-7. Our DotNetBuild script is finished, all we have to do now is run it
+7. Your DotNetBuild script is finished, all you have to do now is run it
 
     > scriptcs build.csx -- target:ci configuration:defaultConfig

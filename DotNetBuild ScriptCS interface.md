@@ -1,4 +1,4 @@
-# The DotNetBuild script pack
+# The DotNetBuild ScriptCS script pack
 
 ScriptCS uses the concept of script packs to reduce the amount of code you need to write when working with common frameworks.
 All you need to do to get a reference to DotNetBuild from within your scriptcs script is:
@@ -7,11 +7,11 @@ All you need to do to get a reference to DotNetBuild from within your scriptcs s
 var dotNetBuild = Require<DotNetBuildScriptPackContext>();
 ```
 
-The DotNetBuild script pack will automatically import common namespaces and provides a convenient factory for defining you DotNetBuild targets and configurations.
+The DotNetBuild script pack will automatically import common namespaces and provides a convenient factory for defining your DotNetBuild targets and configurations.
 
 ## Defining targets
 
-Currently there are two methods you can use to define your targets
+Currently there are two methods you can use to define your targets.
 
 **With the fluent API:**  
 `void AddTarget(String name, String description, Action<ITargetBuilder> targetConfigurator);`
@@ -43,7 +43,7 @@ Read more about creating [fluent DotNetBuild scripts with ScriptCS](https://gith
 **Without the fluent API:**  
 `void AddTarget(String name, ITarget target);`
 
-- name: the name of the target, this is the name you use if you want to execute this target or use it as a dependencies from another target
+- name: the name of the target, this is the name you use if you want to execute this target
 - target: an instance of the ITarget implementation you want to execute (this is a class that implements the ITarget interface).
 
 Example:
@@ -89,6 +89,8 @@ Read more about creating [non fluent DotNetBuild scripts with ScriptCS](https://
 
 ## Defining configurations
 
+Currently there are two methods you can use to define your targets.
+
 **With the fluent API:**  
 `void AddConfiguration(String name, Action<IConfigurationBuilder> settingsConfigurator);`
 
@@ -106,7 +108,11 @@ dotNetBuild.AddConfiguration("defaultConfig", c
 `void AddConfiguration(String name, IConfigurationSettings settings);`
 
 - name: the name of the configuration, this is the name you use if you want to apply this configuration when executing your script
-- target: an instance of the IConfigurationSettings implementation you want to use in your script (this is a class that implements the IConfigurationSettings interface). You can also subclass the ConfigurationSettings class instead of implementing the IConfigurationSettings interface yourself.
+- settings: an instance of the IConfigurationSettings implementation you want to use in your script (this is a class that implements the IConfigurationSettings interface). You can also subclass the ConfigurationSettings class instead of implementing the IConfigurationSettings interface yourself.
+
+```C#
+dotNetBuild.AddTarget("buildRelease", new BuildRelease());
+```
 
 ```C#
 public class DefaultConfigurationSettings : ConfigurationSettings
@@ -121,12 +127,11 @@ public class DefaultConfigurationSettings : ConfigurationSettings
 
 ## Running it
 
-At the bottom of your DotNetBuild script you should always call one of these methods:
+At the bottom of your DotNetBuild script you should always call this method:
 
-**With the fluent API:**  
 `void RunFromScriptArguments();`
 
-You'll have to pass in the required script arguments when executing your script.  
+The RunFromScriptArguments method reads arguments from the script arguments you pass to scriptcs when you execute your script.
 The parameter you'll have to pass are:
 
 - target: the name of the target you want to execute. This is the name you used to register this target with DotNetBuild.
@@ -134,21 +139,4 @@ The parameter you'll have to pass are:
 
 Example (run from command line):
 
-```
-scriptcs name_of_my_script_file.csx -- target:buildRelease configuration:defaultConfig
-```
-
-**Without the fluent API:**  
-`void Run(String target, String configuration);`
-
-- target: the name of the target you want to execute. This is the name you used to register this target with DotNetBuild.
-- configuration: the name of the configuration you want to apply when executing your script. This is the name you used to register this configuration with DotNetBuild.
-
-You can use this method if you want to hard code the target you want to execute and the configuration you want to apply.
-Except for testing purposes I can't imagine a valid use for this method, so please always use RunFromScriptArguments instead.
-
-Example:
-
-```C#
-dotNetBuild.Run("buildRelease", "defaultConfig");
-```
+> scriptcs name_of_my_script_file.csx -- target:buildRelease configuration:defaultConfig

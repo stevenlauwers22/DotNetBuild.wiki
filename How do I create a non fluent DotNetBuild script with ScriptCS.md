@@ -136,7 +136,7 @@
 	var dotNetBuild = Require<DotNetBuildScriptPackContext>();
 	dotNetBuild.AddTarget("ci", new CI());
 	dotNetBuild.AddConfiguration("defaultConfig", new DefaultConfigurationSettings());
-	dotNetBuild.RunFromScriptArguments();
+	dotNetBuild.Run();
 	```
 
     You don't have to put all of these separate classes in one file, you can split them up in one class per file and load those files by using the [#load directive](https://github.com/scriptcs/scriptcs/wiki/Writing-a-script#loading-referenced-scripts).

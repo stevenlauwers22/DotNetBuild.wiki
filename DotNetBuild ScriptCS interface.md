@@ -129,9 +129,13 @@ public class DefaultConfigurationSettings : ConfigurationSettings
 
 At the bottom of your DotNetBuild script you should always call this method:
 
-`void RunFromScriptArguments();`
+`void Run();`
 
-The RunFromScriptArguments method reads arguments from the script arguments you pass to scriptcs when you execute your script.
+```C#
+dotNetBuild.Run()
+```
+
+The Run method reads arguments from the script arguments you pass to scriptcs when you execute your script.
 The parameter you'll have to pass are:
 
 - target: the name of the target you want to execute. This is the name you used to register this target with DotNetBuild.

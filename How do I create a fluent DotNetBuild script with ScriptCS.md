@@ -73,7 +73,7 @@
 			.AddSetting("PathToXUnitRunnerExe", @"packages\xunit.runners.1.9.2\tools\xunit.console.clr4.exe")
 	);
 
-	dotNetBuild.RunFromScriptArgs();
+	dotNetBuild.Run();
 	```
 
     For a more elaborate example, take a look at the [fluent DotNetBuild script with ScriptCS](https://github.com/stevenlauwers22/DotNetBuild/blob/master/DotNetBuild.Build.ScriptCs.Fluent/build.csx) for DotNetBuild itself.

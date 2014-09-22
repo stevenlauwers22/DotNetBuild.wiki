@@ -37,8 +37,6 @@ dotNetBuild.AddTarget("buildRelease", "Build in release mode", c
 		})
 );
 ```
-
-Read more about creating [fluent DotNetBuild scripts with ScriptCS](https://github.com/stevenlauwers22/DotNetBuild/wiki/How-do-I-create-a-fluent-DotNetBuild-script-with-ScriptCS).
 		
 **Without the fluent API:**  
 `void AddTarget(String name, ITarget target);`
@@ -84,8 +82,6 @@ public class BuildRelease : ITarget
     }
 }
 ```
-
-Read more about creating [non fluent DotNetBuild scripts with ScriptCS](https://github.com/stevenlauwers22/DotNetBuild/wiki/How-do-I-create-a-non-fluent-DotNetBuild-script-with-ScriptCS).
 
 ## Defining configurations
 

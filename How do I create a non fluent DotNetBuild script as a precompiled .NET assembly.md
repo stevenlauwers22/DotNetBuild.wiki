@@ -147,6 +147,8 @@
     }
 	```
 	
+    For more detailed information about how to write these scripts, read the [DotNetBuild precompiled .NET assembly documentation](https://github.com/stevenlauwers22/DotNetBuild/wiki/DotNetBuild-Precompiled-.NET-assembly-interface).
+	
     For a more elaborate example, take a look at the [non fluent DotNetBuild script as a precompiled .NET assembly](https://github.com/stevenlauwers22/DotNetBuild/blob/master/DotNetBuild.Build.Assembly.NonFluent/Configurator.cs) for DotNetBuild itself.
 
 6. Before you can run your script you need to compile it, right click your build assembly and select 'Build' or 'Rebuild'

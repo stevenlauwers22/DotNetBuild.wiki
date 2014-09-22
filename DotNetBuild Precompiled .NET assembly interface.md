@@ -58,8 +58,6 @@ Example:
 		return msBuildTask.Execute();
 	});
 ```
-
-Read more about creating [fluent DotNetBuild scripts as a precompiled .NET assembly](https://github.com/stevenlauwers22/DotNetBuild/wiki/How-do-I-create-a-fluent-DotNetBuild-script-as-a-precompiled-.NET-assembly).
 		
 **Without the fluent API:**  
 `void Target(this String name, ITarget target);`
@@ -105,8 +103,6 @@ public class BuildRelease : ITarget
     }
 }
 ```
-
-Read more about creating [non fluent DotNetBuild scripts as a precompiled .NET assembly](https://github.com/stevenlauwers22/DotNetBuild/wiki/How-do-I-create-a-non-fluent-DotNetBuild-script-as-a-precompiled-.NET-assembly).
 
 ## Defining configurations
 

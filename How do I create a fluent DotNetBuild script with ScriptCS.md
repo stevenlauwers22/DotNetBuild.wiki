@@ -16,7 +16,7 @@
     You'll also get a packages.config file that lists all the dependencies you have installed.
 
     If you got the error below, scriptcs is not installed on your machine.
-    Please refer to the [script cs website](http://scriptcs.net/) for more information on how to install scriptcs.
+    Please refer to the [ScriptCS website](http://scriptcs.net/) for more information on how to install scriptcs.
 
     > 'scriptcs' is not recognized as an internal or external command, operable program or batch file
 
@@ -76,6 +76,8 @@
 	dotNetBuild.Run();
 	```
 
+    For more detailed information about how to write these scripts, read the [DotNetBuild ScriptCS documentation](https://github.com/stevenlauwers22/DotNetBuild/wiki/DotNetBuild-ScriptCS-interface).
+	
     For a more elaborate example, take a look at the [fluent DotNetBuild script with ScriptCS](https://github.com/stevenlauwers22/DotNetBuild/blob/master/DotNetBuild.Build.ScriptCs.Fluent/build.csx) for DotNetBuild itself.
 
 7. Your DotNetBuild script is finished, all you have to do now is run it

@@ -18,7 +18,7 @@ Currently there are two methods you can use to define your targets.
 
 - name: the name of the target, this is the name you use if you want to execute this target or use it as a dependencies from another target
 - description: the description of the target, gets written to the output by the DotNetBuild runner when you execute your script
-- targetConfigurator: an action that configures what should happen when you execute this target. [Read more about the ITargetBuilder](http://todo)
+- targetConfigurator: an action that configures what should happen when you execute this target. [Read more about the ITargetBuilder](https://github.com/stevenlauwers22/DotNetBuild/wiki/DotNetBuild-TargetBuilder-interface)
 
 Example:
 

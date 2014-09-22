@@ -32,13 +32,13 @@ You can define targets by using any of the extensions methods DotNetBuild adds t
 `ITargetBuilder Target(this String name);`
 
 - name: the name of the target, this is the name you use if you want to execute this target or use it as a dependencies from another target
-- returns: a target builder. [Read more about the ITargetBuilder](http://todo)
+- returns: a target builder. [Read more about the ITargetBuilder](https://github.com/stevenlauwers22/DotNetBuild/wiki/DotNetBuild-TargetBuilder-interface)
 
 `ITargetBuilder Target(this String name, String description);`
 
 - name: the name of the target, this is the name you use if you want to execute this target or use it as a dependencies from another target
 - description: the description of the target, gets written to the output by the DotNetBuild runner when you execute your script
-- returns: a target builder. [Read more about the ITargetBuilder](http://todo)
+- returns: a target builder. [Read more about the ITargetBuilder](https://github.com/stevenlauwers22/DotNetBuild/wiki/DotNetBuild-TargetBuilder-interface)
 
 Example:
 

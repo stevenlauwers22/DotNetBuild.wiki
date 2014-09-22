@@ -122,10 +122,10 @@ You can define configurations by using any of the extensions methods DotNetBuild
 ```
 
 **Without the fluent API:**  
-`void Configure(this String name, IConfigurationSettings settings);`
+`void Configure(this String name, IConfigurationSettings configurationSettings);`
 
 - name: the name of the configuration, this is the name you use if you want to apply this configuration when executing your script
-- settings: an instance of the IConfigurationSettings implementation you want to use in your script (this is a class that implements the IConfigurationSettings interface). You can also subclass the ConfigurationSettings class instead of implementing the IConfigurationSettings interface yourself.
+- configurationSettings: an instance of the IConfigurationSettings implementation you want to use in your script (this is a class that implements the IConfigurationSettings interface). You can also subclass the ConfigurationSettings class instead of implementing the IConfigurationSettings interface yourself.
 
 ```C#
 "defaultConfig".Configure(new DefaultConfigurationSettings());

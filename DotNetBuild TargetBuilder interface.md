@@ -49,23 +49,24 @@ First you'll need a reference to a TargetBuilder.
 - If you're using the fluent ScriptCS interface: 
 
 	```C#
-	dotNetBuild.AddTarget("ci", "Continuous integration target", tb => ...);
+	dotNetBuild.AddTarget("ci", "Continuous integration target", t => ...);
 	```
 	
 - If you're using the fluent precompiled .NET assembly interface:
 
 	```C#
-	var tb = "ci".Target("Continuous integration target");
+	var t = "ci".Target("Continuous integration target");
 	```
 	
 ### Example:
 
 ```C#
-tb.ContinueOnError(false)
-  .DependsOn("buildRelease")
-  .And("runTests")
-  .Do(context => {
-      Console.WriteLine("Hello world");
-	  return true;
-  });
+t
+	.ContinueOnError(false)
+	.DependsOn("buildRelease")
+	.And("runTests")
+	.Do(context => {
+		Console.WriteLine("Hello world");
+		return true;
+	});
 ```

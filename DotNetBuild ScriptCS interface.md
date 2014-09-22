@@ -14,17 +14,17 @@ The DotNetBuild script pack will automatically import common namespaces and prov
 Currently there are two methods you can use to define your targets.
 
 **With the fluent API:**  
-`void AddTarget(String name, String description, Action<ITargetBuilder> targetConfigurator);`
+`void AddTarget(String name, String description, Action<ITargetBuilder> targetBuilderConfigurator);`
 
 - name: the name of the target, this is the name you use if you want to execute this target or use it as a dependencies from another target
 - description: the description of the target, gets written to the output by the DotNetBuild runner when you execute your script
-- targetConfigurator: an action that configures what should happen when you execute this target. [Read more about the ITargetBuilder](https://github.com/stevenlauwers22/DotNetBuild/wiki/DotNetBuild-TargetBuilder-interface)
+- targetBuilderConfigurator: an action that configures what should happen when you execute this target. [Read more about the ITargetBuilder](https://github.com/stevenlauwers22/DotNetBuild/wiki/DotNetBuild-TargetBuilder-interface)
 
 Example:
 
 ```C#
-dotNetBuild.AddTarget("buildRelease", "Build in release mode", c 
-	=> c.Do(context => {
+dotNetBuild.AddTarget("buildRelease", "Build in release mode", t 
+	=> t.Do(context => {
             var solutionDirectory = context.ConfigurationSettings.Get<String>("SolutionDirectory");
 			var msBuildTask = new MsBuildTask
 			{
@@ -88,10 +88,10 @@ public class BuildRelease : ITarget
 Currently there are two methods you can use to define your targets.
 
 **With the fluent API:**  
-`void AddConfiguration(String name, Action<IConfigurationBuilder> settingsConfigurator);`
+`void AddConfiguration(String name, Action<IConfigurationBuilder> configurationSettingsConfigurator);`
 
 - name: the name of the configuration, this is the name you use if you want to apply this configuration when executing your script
-- settingsConfigurator: an action that defines all the settings you want to use in your script. [Read more about the IConfigurationBuilder](http://todo)
+-  configurationSettings: an action that defines all the configuration settings you want to use in your script. [Read more about the IConfigurationBuilder](http://todo)
 
 ```C#
 dotNetBuild.AddConfiguration("defaultConfig", c 
@@ -101,10 +101,10 @@ dotNetBuild.AddConfiguration("defaultConfig", c
 ```
 
 **Without the fluent API:**  
-`void AddConfiguration(String name, IConfigurationSettings settings);`
+`void AddConfiguration(String name, IConfigurationSettings configurationSettings);`
 
 - name: the name of the configuration, this is the name you use if you want to apply this configuration when executing your script
-- settings: an instance of the IConfigurationSettings implementation you want to use in your script (this is a class that implements the IConfigurationSettings interface). You can also subclass the ConfigurationSettings class instead of implementing the IConfigurationSettings interface yourself.
+- configurationSettings: an instance of the IConfigurationSettings implementation you want to use in your script (this is a class that implements the IConfigurationSettings interface). You can also subclass the ConfigurationSettings class instead of implementing the IConfigurationSettings interface yourself.
 
 ```C#
 dotNetBuild.AddTarget("buildRelease", new BuildRelease());

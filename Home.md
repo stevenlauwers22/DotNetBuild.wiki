@@ -10,3 +10,4 @@
 
 * Common
     * [DotNetBuild TargetBuilder interface](https://github.com/stevenlauwers22/DotNetBuild/wiki/DotNetBuild-TargetBuilder-interface)
+    * [DotNetBuild ConfigurationBuilder interface](https://github.com/stevenlauwers22/DotNetBuild/wiki/DotNetBuild-ConfigurationBuilder-interface)

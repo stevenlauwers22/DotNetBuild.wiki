@@ -22,51 +22,47 @@ public interface ITargetDependencyBuilder
 
 ### `ContinueOnError(Boolean continueOnError)`
 
-**Required:** no  
 **Default value:** false  
 **Description:**  
 When a task fails and ContinueOnError if false, any subsequent tasks in you build script will not be executed. When a task fails and ContinueOnError if true, the error will be written to the output and the next task in you build script will be executed.
 
-
 ### `DependsOn(String target)` & `And(String target)`
 
-**Required:** no  
 **Default value:** nothing  
 **Description:**  
 Allows you to split up your build script in reusable pieces of functionality (Targets). You can create chains of targets by defining dependencies between them, however you can't have circular dependencies.
 
 ### `Do(Func<TargetExecutionContext, Boolean> executeFunc)`
 
-**Required:** no  
-**Default value:** nothing  
+**Default behavior:** does nothing  
 **Description:**  
 The function that will be executed when you run this target. This function takes in a TargetExecutionContext parameter and returns a boolean that indicates whether the target executed succesfully. The TargetExecutionContext can be used to access runtime configuration properties and script parameters.
 
 ## Using it
 
-First you'll need a reference to a TargetBuilder.
-
 - If you're using the fluent ScriptCS interface: 
 
 	```C#
-	dotNetBuild.AddTarget("ci", "Continuous integration target", t => ...);
+	dotNetBuild.AddTarget("ci", "Continuous integration target", t 
+		=> t.ContinueOnError(false)
+			.DependsOn("buildRelease")
+			.And("runTests")
+			.Do(context => {
+				Console.WriteLine("Hello world");
+				return true;
+			})
+	);
 	```
 	
 - If you're using the fluent precompiled .NET assembly interface:
 
 	```C#
-	var t = "ci".Target("Continuous integration target");
+	"ci".Target("Continuous integration target")
+		.ContinueOnError(false)
+		.DependsOn("buildRelease")
+		.And("runTests")
+		.Do(context => {
+			Console.WriteLine("Hello world");
+			return true;
+		});
 	```
-	
-### Example:
-
-```C#
-t
-	.ContinueOnError(false)
-	.DependsOn("buildRelease")
-	.And("runTests")
-	.Do(context => {
-		Console.WriteLine("Hello world");
-		return true;
-	});
-```

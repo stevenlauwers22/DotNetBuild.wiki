@@ -9,7 +9,7 @@
 
 4. Navigate to the folder you just created and install the required DotNetBuild references
 
-    > cd ".build"
+    > cd ".build"  
     > scriptcs -install DotNetBuild.Runner.ScriptCs
 
     This will download the DotNetBuild ScriptCs runner from NuGet and put it in the packages directory.
